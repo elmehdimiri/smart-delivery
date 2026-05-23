@@ -1,0 +1,5 @@
+<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl text-gray-800">{{ __('Modifier entreprise') }}</h2></x-slot>
+<div class="py-10"><div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"><form method="POST" action="{{ route('admin.entreprises.update',$entreprise) }}" class="bg-white p-6 shadow-sm sm:rounded-lg border border-gray-100 space-y-5">@csrf @method('PUT')
+@foreach(['nom_entreprise'=>'Nom entreprise','adresse'=>'Adresse','ville'=>'Ville'] as $field=>$label)<div><x-input-label :for="$field" :value="__($label)" /><x-text-input :id="$field" :name="$field" class="mt-1 block w-full" :value="old($field,$entreprise->$field)" required /><x-input-error :messages="$errors->get($field)" class="mt-2" /></div>@endforeach
+<div class="flex justify-end gap-3"><a href="{{ route('admin.entreprises.show',$entreprise) }}" class="rounded-md border px-4 py-2 text-sm font-semibold">{{ __('Annuler') }}</a><x-primary-button>{{ __('Enregistrer') }}</x-primary-button></div>
+</form></div></div></x-app-layout>

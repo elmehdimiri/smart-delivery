@@ -1,11 +1,165 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    body {
+        @apply bg-slate-100 text-slate-900;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-indigo-500 ring-offset-2 ring-offset-white;
+    }
+}
+
+@layer components {
+    .sd-shell {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .sd-app-bg {
+        background:
+            radial-gradient(circle at top left, rgba(79, 70, 229, 0.18), transparent 30rem),
+            radial-gradient(circle at 88% 4%, rgba(16, 185, 129, 0.14), transparent 28rem),
+            linear-gradient(180deg, #f8fafc, #eef2f7 52%, #e2e8f0);
+    }
+
+    .sd-glass {
+        @apply border border-white/60 bg-white/75 shadow-sm shadow-slate-200/80 backdrop-blur-xl;
+    }
+
+    .sd-card {
+        @apply rounded-2xl border border-white/70 bg-white/90 shadow-sm shadow-slate-200/80 backdrop-blur-xl transition duration-300;
+    }
+
+    .sd-card-hover {
+        @apply hover:-translate-y-1 hover:border-indigo-100 hover:shadow-xl hover:shadow-slate-200/90;
+    }
+
+    .sd-panel {
+        @apply rounded-2xl border border-white/70 bg-white/90 shadow-sm shadow-slate-200/80 backdrop-blur-xl;
+    }
+
+    .sd-panel-dark {
+        @apply rounded-3xl border border-white/10 bg-slate-950 text-white shadow-2xl shadow-slate-300/60;
+    }
+
+    .sd-table-wrap {
+        @apply overflow-hidden rounded-2xl border border-white/70 bg-white/90 shadow-sm shadow-slate-200/80 backdrop-blur-xl;
+    }
+
+    .sd-table {
+        @apply min-w-full divide-y divide-slate-200;
+    }
+
+    .sd-table thead {
+        @apply sticky top-0 z-10 bg-slate-50/95 backdrop-blur;
+    }
+
+    .sd-table th {
+        @apply px-4 py-3 text-left text-xs font-black uppercase tracking-wide text-slate-500;
+    }
+
+    .sd-table td {
+        @apply px-4 py-4 text-sm text-slate-600 align-middle;
+    }
+
+    .sd-table tbody {
+        @apply divide-y divide-slate-100 bg-white;
+    }
+
+    .sd-table tbody tr {
+        @apply transition duration-200 hover:bg-indigo-50/50;
+    }
+
+    .sd-btn-primary {
+        @apply inline-flex items-center justify-center rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-black text-white shadow-lg shadow-slate-200/80 transition duration-200 hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-indigo-200 focus-visible:ring-indigo-500;
+    }
+
+    .sd-btn-secondary {
+        @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-black text-slate-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-800;
+    }
+
+    .sd-btn-ghost {
+        @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-black text-slate-600 transition duration-200 hover:bg-white/70 hover:text-slate-950;
+    }
+
+    .sd-filter {
+        @apply rounded-2xl border border-white/70 bg-white/90 p-5 shadow-sm shadow-slate-200/80 backdrop-blur-xl;
+    }
+
+    .sd-input {
+        @apply rounded-xl border-slate-200 bg-white shadow-sm transition focus:border-indigo-500 focus:ring-indigo-500;
+    }
+
+    .sd-live-dot {
+        @apply relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500;
+    }
+
+    .sd-live-dot::before {
+        content: "";
+        @apply absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75;
+    }
+
+    .sd-badge-live {
+        @apply inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-black text-emerald-700 ring-1 ring-emerald-100;
+    }
+
+    .sd-kpi {
+        @apply relative overflow-hidden rounded-2xl border border-white/70 bg-white/90 p-5 shadow-sm shadow-slate-200/80 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/90;
+    }
+
+    .sd-kpi::before {
+        content: "";
+        @apply absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400;
+    }
+
+    .sd-shadow {
+        @apply shadow-xl shadow-slate-200/80;
+    }
+
+    .sd-fade-in {
+        animation: sd-fade-in 0.45s ease-out both;
+    }
+
+    .sd-map-shell {
+        @apply overflow-hidden rounded-3xl border border-white/70 bg-white/90 shadow-xl shadow-slate-200/80 backdrop-blur-xl;
+    }
+
+    .sd-gradient-admin {
+        @apply bg-gradient-to-br from-indigo-700 via-violet-800 to-slate-950;
+    }
+
+    .sd-gradient-entreprise {
+        @apply bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-950;
+    }
+
+    .sd-gradient-livreur {
+        @apply bg-gradient-to-br from-amber-500 via-sky-700 to-slate-950;
+    }
+
+    .sd-gradient-client {
+        @apply bg-gradient-to-br from-orange-500 via-violet-700 to-slate-950;
+    }
+
+    .sd-form-section {
+        @apply rounded-2xl border border-white/70 bg-white/90 p-6 shadow-sm shadow-slate-200/80 backdrop-blur;
+    }
+}
+
+@keyframes sd-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
